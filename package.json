@@ -1,0 +1,27 @@
+{
+  "name": "app-indicadores",
+  "private": true,
+  "description": "Plataforma de registro y análisis de indicadores de estaca, barrios y organizaciones",
+  "scripts": {
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:types": "supabase gen types typescript > web/src/types/database.ts",
+    "db:new": "supabase migration new",
+    "web:dev": "npm --prefix web run dev",
+    "check": "npm --prefix web run lint && npm --prefix web run typecheck && npm --prefix web test",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "web/**/*.{ts,tsx,css,json,md}": "prettier --config web/.prettierrc.json --write",
+    "web/src/**/*.{ts,tsx}": "npm --prefix web run lint --"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "supabase": "^3.5.0"
+  }
+}
