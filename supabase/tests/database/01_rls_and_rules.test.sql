@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(32);
+select plan(35);
 
 -- Ids del seed
 \set norte '''20000000-0000-0000-0000-000000000001'''
@@ -32,6 +32,13 @@ create or replace function pg_temp.login(p_user uuid) returns void language sql 
     json_build_object('sub', p_user, 'role', 'authenticated',
       'email', (select email from auth.users where id = p_user))::text, true);
 $$;
+
+-- ---------------------------------------------------------------------------
+-- Permisos explícitos (producción no otorga acceso automático a tablas)
+-- ---------------------------------------------------------------------------
+select ok(has_table_privilege('authenticated', 'public.profiles', 'select'), 'authenticated puede consultar profiles (RLS filtra)');
+select ok(not has_table_privilege('authenticated', 'public.audit_log', 'insert'), 'authenticated no puede insertar en audit_log');
+select ok(not has_table_privilege('anon', 'public.indicator_values', 'select'), 'anon sin acceso a tablas');
 
 -- ---------------------------------------------------------------------------
 -- Anónimo

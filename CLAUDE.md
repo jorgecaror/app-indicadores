@@ -45,7 +45,7 @@ Estructura del frontend: `src/features/<feature>/` (auth, catalog, data-entry, r
 
 ## Reglas al modificar
 
-- **Esquema**: siempre mediante migración nueva en `supabase/migrations/` (nunca editar migraciones ya aplicadas en producción). Agregar RLS + trigger de auditoría a toda tabla nueva y cubrirla con pgTAP. Luego `npm run db:types`.
+- **Esquema**: siempre mediante migración nueva en `supabase/migrations/` (nunca editar migraciones ya aplicadas en producción). Agregar a toda tabla nueva: **GRANT explícito** a `authenticated`/`service_role` (los proyectos Supabase nuevos no otorgan acceso automático a la Data API; el entorno local sí, así que el error solo aparece en producción), RLS, trigger de auditoría y pruebas pgTAP. En la CLI 3.x usar `--remote` para operar sobre producción. Luego `npm run db:types`.
 - **Funciones SQL**: `set search_path = ''` y nombres calificados (`public.x`). `security definer` solo cuando sea imprescindible; revocar `execute` a `anon`.
 - **Gráficos** (`features/reports/chartOptions.ts`): un solo eje Y; un gráfico por indicador (no mezclar unidades); colores categóricos en orden fijo y asociados a la entidad (`colorIndex`), nunca al rango.
 - **React**: el lint (oxlint con reglas del React Compiler) no admite advertencias: preferir estado derivado a `useEffect` + `setState`, y no llamar `new Date()` en render.
