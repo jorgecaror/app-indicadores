@@ -20,9 +20,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx supabase link --project-ref ${{ secrets.SUPABASE_PROJECT_REF }}
+      # CLI 3.x apunta a la BD local por defecto: --remote es obligatorio
       - name: Vista previa de migraciones pendientes
-        run: npx supabase db push --dry-run
+        run: npx supabase db push --remote --dry-run
       - name: Aplicar migraciones
-        run: npx supabase db push
+        run: npx supabase db push --remote --yes
       - name: Desplegar Edge Functions
-        run: npx supabase functions deploy admin-users --project-ref ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: npx supabase functions deploy admin-users --remote --yes
