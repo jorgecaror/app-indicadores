@@ -1,7 +1,7 @@
 name: Deploy GitHub Pages
 
 # Publica el frontend en GitHub Pages en cada push a main.
-# Requiere secretos del repositorio: VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY (públicos por diseño; ver ADR-0001).
+# Requiere secretos del repositorio: VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY (públicos por diseño; ver ADR-0001).
 on:
   push:
     branches: [main]
@@ -34,7 +34,7 @@ jobs:
       - run: npm run build
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:

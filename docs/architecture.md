@@ -94,6 +94,6 @@ Ver [decisions/](decisions/). Resumen:
 | Variable | Dónde | Pública |
 |---|---|---|
 | `VITE_SUPABASE_URL` | `web/.env.local`, secreto de Actions | Sí (va en el bundle) |
-| `VITE_SUPABASE_ANON_KEY` | `web/.env.local`, secreto de Actions | Sí (va en el bundle; protegida por RLS) |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` (o `VITE_SUPABASE_ANON_KEY` en local) | `web/.env.local`, secreto de Actions | Sí (va en el bundle; protegida por RLS) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Solo secretos de Edge Functions | **No — nunca en el frontend** |
 | `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF` | Secretos de GitHub Actions (migraciones) | No |

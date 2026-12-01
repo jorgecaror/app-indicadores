@@ -71,7 +71,7 @@ npm run test:e2e                         # Playwright (requiere Supabase local)
 1. Crear el repositorio y subir el código.
 2. **Settings → Pages → Source: GitHub Actions**.
 3. **Settings → Secrets and variables → Actions**:
-   - `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (para el build de Pages; son públicos por diseño, protegidos por RLS).
+   - `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` (para el build de Pages; son públicos por diseño, protegidos por RLS).
    - `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF` (para el workflow de migraciones).
 4. **Settings → Environments → production**: agregar revisores obligatorios (aprobación manual de migraciones).
 5. Cada push a `main` ejecuta CI y publica el frontend. Las migraciones se aplican con *Actions → Deploy Supabase → Run workflow*.
