@@ -1,0 +1,25 @@
+import { createClient } from '@supabase/supabase-js'
+import type { Database } from '@/types/database'
+
+const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
+const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+
+if (!url || !anonKey) {
+  throw new Error(
+    'Faltan VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY. Copia web/.env.example a web/.env.local.',
+  )
+}
+
+export const supabase = createClient<Database>(url, anonKey, {
+  auth: {
+    flowType: 'pkce',
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: false, // el callback se maneja explícitamente en AuthCallbackPage
+  },
+})
+
+/** URL absoluta del callback de auth considerando la base de GitHub Pages. */
+export function authCallbackUrl(): string {
+  return new URL(`${import.meta.env.BASE_URL}auth/callback`, window.location.origin).toString()
+}
