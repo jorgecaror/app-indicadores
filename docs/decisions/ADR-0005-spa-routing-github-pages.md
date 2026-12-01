@@ -1,6 +1,6 @@
 # ADR-0005: Ruteo de la SPA en GitHub Pages
 
-- **Estado**: Aceptado
+- **Estado**: Aceptado (el uso de PKCE fue reemplazado por ADR-0009)
 - **Fecha**: 2026-12-01
 
 ## Contexto

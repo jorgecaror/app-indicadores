@@ -24,8 +24,8 @@ export async function login(page: Page, email: string) {
   await page.goto('/login')
   await page.getByLabel('Correo electrónico').fill(email)
   await page.getByRole('button', { name: 'Enviar código de acceso' }).click()
-  await expect(page.getByLabel('Código')).toBeVisible()
-  await page.getByLabel('Código').fill(await otpFor(email))
+  await expect(page.getByLabel('Código (opcional)')).toBeVisible()
+  await page.getByLabel('Código (opcional)').fill(await otpFor(email))
   await page.getByRole('button', { name: 'Ingresar' }).click()
   await expect(page.getByRole('navigation', { name: 'Navegación principal' })).toBeVisible()
 }

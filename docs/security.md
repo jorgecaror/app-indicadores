@@ -52,7 +52,7 @@
 - OTP / magic link por correo (ADR-0002). `signInWithOtp({ shouldCreateUser: false })`: un correo no registrado no puede crear cuenta.
 - Signup público deshabilitado en el proyecto Supabase (`enable_signup = false` salvo vía admin).
 - Redirect URLs restringidas a la URL de GitHub Pages y `localhost`.
-- Sesión gestionada por supabase-js (PKCE); tokens en `localStorage` del navegador.
+- Sesión gestionada por supabase-js con flujo implicit para el magic link (ADR-0009); tokens en `localStorage` del navegador.
 
 ## 6. Pruebas de seguridad
 

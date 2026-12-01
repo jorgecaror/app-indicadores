@@ -14,10 +14,12 @@ if (!url || !anonKey) {
 
 export const supabase = createClient<Database>(url, anonKey, {
   auth: {
-    flowType: 'pkce',
+    // Implicit: el magic link funciona aunque se abra en otro navegador/dispositivo
+    // (PKCE exige el verificador guardado en el navegador que pidió el acceso). Ver ADR-0009.
+    flowType: 'implicit',
     persistSession: true,
     autoRefreshToken: true,
-    detectSessionInUrl: false, // el callback se maneja explícitamente en AuthCallbackPage
+    detectSessionInUrl: true, // toma la sesión desde el #fragmento del callback
   },
 })
 

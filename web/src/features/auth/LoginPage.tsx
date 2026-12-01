@@ -95,10 +95,15 @@ export function LoginPage() {
         ) : (
           <form onSubmit={verifyCode} className="space-y-4" noValidate>
             <Alert variant="info">
-              Si <strong>{sentTo}</strong> está registrado, recibirás un correo con un enlace y un
-              código de 6 dígitos.
+              Si <strong>{sentTo}</strong> está registrado, recibirás un correo con un{' '}
+              <strong>enlace de acceso</strong> (válido por 1 hora y de un solo uso). Si el correo
+              trae un código de 6 dígitos, también puedes ingresarlo aquí.
             </Alert>
-            <Field label="Código" htmlFor="code" error={codeForm.formState.errors.code?.message}>
+            <Field
+              label="Código (opcional)"
+              htmlFor="code"
+              error={codeForm.formState.errors.code?.message}
+            >
               <Input
                 id="code"
                 inputMode="numeric"

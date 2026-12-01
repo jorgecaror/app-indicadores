@@ -47,6 +47,7 @@ Ver [decisions/](decisions/). Resumen:
 - [ADR-0006](decisions/ADR-0006-charts-echarts.md) Gráficos con Apache ECharts.
 - [ADR-0007](decisions/ADR-0007-excel-export-exceljs.md) Exportación Excel en el cliente con ExcelJS.
 - [ADR-0008](decisions/ADR-0008-audit-log-triggers.md) Auditoría mediante triggers en la base de datos.
+- [ADR-0009](decisions/ADR-0009-implicit-flow-magic-link.md) Flujo implicit para el magic link (reemplaza la parte PKCE de ADR-0005).
 
 ## 4. Stack
 
