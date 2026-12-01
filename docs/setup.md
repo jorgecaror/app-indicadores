@@ -41,16 +41,17 @@ npm run test:e2e                         # Playwright (requiere Supabase local)
 3. **Authentication → URL Configuration**:
    - Site URL: `https://<usuario>.github.io/<repo>/`
    - Redirect URLs: `https://<usuario>.github.io/<repo>/auth/callback`
-4. **Authentication → Email Templates → Magic Link**: copiar `supabase/templates/magic_link.html` (incluye enlace y código).
+4. **Authentication → Email Templates → Magic Link**: copiar `supabase/templates/magic_link.html` (incluye enlace y código). La edición de plantillas solo se habilita con SMTP propio (punto 5); sin él, el correo trae solo el enlace y el login funciona igual.
 5. **SMTP propio** (recomendado; el SMTP por defecto permite muy pocos correos por hora): Authentication → SMTP Settings (p. ej. Resend, SendGrid, Brevo).
 6. Aplicar migraciones y desplegar la Edge Function (desde la raíz, o con el workflow `Deploy Supabase`):
    ```bash
-   npx supabase login
+   npx supabase login --token sbp_...      # token de usuario (no de proyecto/organización)
    npx supabase link --project-ref <ref>
-   npx supabase db push
-   npx supabase functions deploy admin-users
-   npx supabase secrets set ALLOWED_ORIGINS=https://<usuario>.github.io
+   npx supabase db push --remote           # CLI 3.x: sin --remote apunta a la BD local
+   npx supabase functions deploy admin-users --remote
+   npx supabase secrets set ALLOWED_ORIGINS=https://<usuario>.github.io --remote
    ```
+   Para SQL puntual en producción: `npx supabase db query --remote -f archivo.sql`.
    > El seed **no** se aplica en producción.
 7. **Datos iniciales** (SQL Editor): crear la estaca y la configuración base:
    ```sql

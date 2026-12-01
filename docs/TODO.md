@@ -36,10 +36,16 @@ Prioridad: 🔴 alta · 🟡 media · 🟢 baja.
 ## Pendiente
 
 ### Despliegue (requiere acciones del usuario)
-- [ ] 🔴 Crear proyecto Supabase de producción y seguir `docs/setup.md` §2.1 (incluye SMTP propio)
-- [ ] 🔴 Crear repositorio GitHub, configurar Pages, secretos y entorno `production` (§2.2)
-- [ ] 🔴 Alta del administrador general con `bootstrap_super_admin`
-- [ ] 🟡 Verificar el primer run de CI en GitHub (versiones de actions, servicios excluidos en `supabase start`)
+- [x] Proyecto Supabase `app-indicadores` (qkrhipvjxaermwuxvmhf): migraciones, Edge Function, `ALLOWED_ORIGINS`
+- [x] Repositorio https://github.com/jorgecaror/app-indicadores, Pages habilitado, secretos de build y `SUPABASE_PROJECT_REF`
+- [x] Estaca "Estaca Los Cerrillos", configuración inicial y administrador general (jorgeluiscaro@gmail.com)
+- [x] CI verde en GitHub (frontend + pgTAP + E2E)
+- [ ] 🔴 Supabase → Authentication → URL Configuration (Site URL y Redirect URL de Pages)
+- [ ] 🔴 Primer login del administrador general en producción y prueba de crear un usuario (valida la Edge Function en producción)
+- [ ] 🔴 Revocar el token de Supabase expuesto en la sesión 01 y generar uno nuevo; cargarlo como secreto `SUPABASE_ACCESS_TOKEN` (y `SUPABASE_DB_PASSWORD`) para el workflow de migraciones
+- [ ] 🟡 SMTP propio (desbloquea la plantilla con código de 6 dígitos y sube el límite de correos); si no, ajustar el texto del login a "solo enlace"
+- [ ] 🟡 Entorno `production` con revisores en GitHub para el workflow de migraciones
+- [ ] 🟢 Actualizar actions a versiones con Node 24 (checkout, setup-node, upload-artifact)
 
 ### Funcionalidad
 - [ ] 🟡 Editar **notas** de un valor desde la grilla de ingreso (hoy solo se muestran)
